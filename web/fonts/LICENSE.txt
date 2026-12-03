@@ -1,0 +1,2 @@
+Archivo and Archivo Narrow, both under the SIL Open Font License 1.1.
+Files from the @fontsource npm packages (latin subset).

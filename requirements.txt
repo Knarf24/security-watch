@@ -1,2 +1,2 @@
-opencv-python>=4.11
+opencv-python>=4.11,<5  # NanoDet does not run on OpenCV 5 (see tests)
 numpy

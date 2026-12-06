@@ -56,6 +56,7 @@ The diagram was made with [Archify](https://github.com/tt-a1i/archify) from `doc
 
 - `watch.py`: motion, detectors and alarm rules (plain Python, also runs on a normal install)
 - `desktop.py`: the same watch on a computer with a webcam, saving `.mp4` clips and sending Telegram alerts
+- `tests/test_watch.py`: offline tests for the alarm rules (opening hours, cooldown, new visits, weapons, motion) and the model: `python tests/test_watch.py`
 - `web/`: the page (`index.html`, `main.js` for camera, drawing, recording and Telegram, `worker.js` running
   Python in the background, `style.css`), the sample video and the Pyodide runtime with OpenCV
 - `models/`: NanoDet-Plus from the [OpenCV Model Zoo](https://github.com/opencv/opencv_zoo)

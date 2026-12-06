@@ -30,6 +30,17 @@ Built by combining five GeeksforGeeks Python projects:
 > not guns. Reliable gun detection needs a model trained on gun images; `watch.py` has a `WEAPONS` table
 > where such a model's classes can be added.
 
+## How it fits together
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/architecture/architecture-dark.svg">
+  <img src="docs/architecture/architecture-light.svg" alt="Security Watch architecture: frames from a camera, a video file or the built-in sample go to the web page served by GitHub Pages. The page sends each frame to a web worker, which runs watch.py (motion detection, NanoDet-Plus or HOG detection, alarm rules) with OpenCV in Pyodide; the detector model is loaded once. The page saves settings and the bot token in localStorage and sends a snapshot and clip to the owner's Telegram bot. desktop.py runs the same watch.py on a computer." width="640">
+</picture>
+
+The video is analysed inside the browser and never uploaded. The only thing that leaves the device is the Telegram alert you set up.
+Every box is linked to the code it describes in the [interactive version](https://frank-ncube-portfolio.vercel.app/architecture/security-watch.html).
+The diagram was made with [Archify](https://github.com/tt-a1i/archify) from `docs/architecture/architecture.archify.json`, checked against commit `53066b5`.
+
 ## How it works
 
 1. **Background subtraction:** `cv2.createBackgroundSubtractorMOG2` on a 320 px copy of each frame, shadows

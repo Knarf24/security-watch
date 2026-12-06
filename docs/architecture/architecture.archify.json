@@ -1,0 +1,45 @@
+{
+  "schema_version": 1, "diagram_type": "architecture",
+  "meta": { "title": "Security Watch: how it works", "output": "security-watch.html", "quality_profile": "showcase", "locale": "en", "feedback_links": false,
+    "repository": { "url": "https://github.com/knarf24/security-watch", "provider": "github", "link_mode": "web", "revision": "53066b5075613641476209cfbeaeaa6720778d11" } },
+  "layout": { "mode": "auto" },
+  "components": [
+    { "id": "camera", "type": "external", "label": "Camera or sample video", "sublabel": "webcam, file or built-in clip",
+      "sources": [ { "path": "web/main.js", "line": 110, "end_line": 125 } ] },
+    { "id": "page", "type": "frontend", "label": "Web page", "sublabel": "main.js",
+      "explanation": "Reads frames from the camera or the sample, sends them to the worker, draws the boxes, plays the alarm sound, records the annotated canvas with MediaRecorder and sends Telegram alerts.",
+      "sources": [ { "path": "web/main.js", "line": 28, "end_line": 45, "label": "starts worker" }, { "path": "web/main.js", "line": 275, "end_line": 290, "label": "clip recorder" } ] },
+    { "id": "worker", "type": "backend", "label": "Web worker", "sublabel": "worker.js, background thread",
+      "explanation": "Loads Pyodide, OpenCV, NumPy, watch.py and the detector, then runs each frame through Python so the video stays smooth.",
+      "sources": [ { "path": "web/worker.js", "line": 1, "end_line": 49 } ] },
+    { "id": "watch", "type": "backend", "label": "watch.py", "sublabel": "motion → detect → alarm rules",
+      "explanation": "MOG2 background subtraction finds movement; then NanoDet-Plus (or the faster HOG people detector) looks for people, knives and bats. Person alarms follow opening hours; weapon alarms are always on.",
+      "sources": [ { "path": "watch.py", "line": 109, "end_line": 135 }, { "path": "watch.py", "line": 34, "end_line": 42, "label": "NanoDet" }, { "path": "watch.py", "line": 85, "end_line": 90, "label": "HOG" } ] },
+    { "id": "model", "type": "database", "label": "NanoDet-Plus model", "sublabel": "ONNX, OpenCV Model Zoo",
+      "sources": [ { "path": "web/worker.js", "line": 10, "end_line": 14 }, { "path": "models/object_detection_nanodet_2022nov.onnx" } ] },
+    { "id": "settings", "type": "database", "label": "Settings + bot token", "sublabel": "localStorage",
+      "sources": [ { "path": "web/main.js", "line": 19, "end_line": 23 } ] },
+    { "id": "telegram", "type": "external", "label": "Telegram", "sublabel": "your own bot",
+      "sources": [ { "path": "web/main.js", "line": 324, "end_line": 333 } ] },
+    { "id": "desktop", "type": "backend", "label": "desktop.py", "sublabel": "same watch on a computer",
+      "explanation": "Optional: runs watch.py on a webcam with a normal Python install, saves .mp4 clips with cv2.VideoWriter and sends the same Telegram alerts.",
+      "sources": [ { "path": "desktop.py", "line": 1, "end_line": 10 }, { "path": "desktop.py", "line": 47, "end_line": 80 } ] },
+    { "id": "site", "type": "cloud", "label": "GitHub Pages", "sublabel": "built by Actions",
+      "sources": [ { "path": "build_site.sh", "line": 1, "end_line": 13 } ] }
+  ],
+  "boundaries": [ { "kind": "region", "label": "Runs in the browser; video never uploaded", "wraps": ["page", "worker", "watch", "settings"] } ],
+  "connections": [
+    { "id": "frames", "from": "camera", "to": "page", "label": "frames", "variant": "emphasis" },
+    { "id": "serve", "from": "site", "to": "page", "label": "serves" },
+    { "id": "send", "from": "page", "to": "worker", "label": "frame", "variant": "emphasis" },
+    { "id": "run", "from": "worker", "to": "watch", "label": "process_rgba()", "variant": "emphasis" },
+    { "id": "load", "from": "model", "to": "worker", "label": "loaded once" },
+    { "id": "keep", "from": "page", "to": "settings", "label": "saves" },
+    { "id": "alert", "from": "page", "to": "telegram", "label": "snapshot + clip", "variant": "dashed" },
+    { "id": "desk", "from": "desktop", "to": "watch", "label": "imports", "variant": "dashed" }
+  ],
+  "cards": [
+    { "dot": "rose", "title": "Privacy", "items": ["Video is analysed on the device and never uploaded", "Only the Telegram alert you set up leaves the device"] },
+    { "dot": "amber", "title": "Honest limits", "items": ["NanoDet's 80 COCO classes include knives and bats, not guns"] }
+  ]
+}

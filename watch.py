@@ -1,6 +1,6 @@
 """Security Watch: the camera brain, in plain Python (OpenCV + NumPy).
 
-It combines four GeeksforGeeks projects:
+What it does:
   * Background subtraction (MOG2): notices anything that moves in a still camera view.
   * Pedestrian detection: finds people, with a NanoDet neural network or the classic HOG people detector.
   * Weapon check: flags knives and bats the network can see (see the README for why guns are not included).

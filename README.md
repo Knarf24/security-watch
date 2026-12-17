@@ -15,18 +15,11 @@ It is written in **Python** (OpenCV + NumPy) and runs **inside your browser** wi
 > until you download them. The only thing that leaves the device is the Telegram alert you set up,
 > sent straight to your own bot (the token is kept only in that browser). Tell people when a camera is recording.
 
-Built by combining five GeeksforGeeks Python projects:
+## Tools used
 
-| GeeksforGeeks project | What it does here |
-|---|---|
-| [Background subtraction](https://www.geeksforgeeks.org/python/background-subtraction-opencv/) | MOG2 learns the empty room and marks anything that moves; detection only runs when needed |
-| [Pedestrian Detection](https://www.geeksforgeeks.org/python/pedestrian-detection-using-opencv-python/) | Finds people with a NanoDet network, or OpenCV's classic HOG people detector |
-| [Gun Detection](https://www.geeksforgeeks.org/machine-learning/gun-detection-using-python-opencv/) | Weapon check at any time of day (knives and bats, see note below) |
-| [Saving Operated Video from a Webcam](https://www.geeksforgeeks.org/python/saving-operated-video-from-a-webcam-using-opencv/) | Records the annotated video of each alarm (browser: MediaRecorder, desktop: `cv2.VideoWriter`) |
-| [Send Message to Telegram User](https://www.geeksforgeeks.org/python/send-message-to-telegram-user-using-python/) | Sends a snapshot and the clip to your phone through your own Telegram bot |
+Python (running in the browser with Pyodide), OpenCV, the NanoDet-Plus detector, NumPy, JavaScript and Telegram bot alerts.
 
-> **About guns:** the GeeksforGeeks version uses a home-made Haar cascade that gives many false alarms.
-> This app uses NanoDet, trained on the 80 COCO everyday objects, which include knives and baseball bats but
+> **About guns:** this app uses NanoDet, trained on the 80 COCO everyday objects, which include knives and baseball bats but
 > not guns. Reliable gun detection needs a model trained on gun images; `watch.py` has a `WEAPONS` table
 > where such a model's classes can be added.
 
@@ -100,4 +93,3 @@ The page shows straight away and Python starts in the background, so nothing wai
 - Person detector: NanoDet-Plus from the OpenCV Model Zoo (Apache 2.0)
 - Sample video: [Intel IoT DevKit sample videos](https://github.com/intel-iot-devkit/sample-videos) (CC BY 4.0), shortened and resized
 - Python in the browser: Pyodide (MPL 2.0)
-- Project ideas: GeeksforGeeks
